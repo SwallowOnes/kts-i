@@ -48,18 +48,20 @@
 
   .hero__stats {
     display: flex;
-    gap: 40px;
+    gap: 12px;
     margin-bottom: 40px;
 
     .stat {
       display: flex;
       flex-direction: column;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(7, 17, 28, 0.46);
 
       &__value {
         font-family: var(--font-heading);
         font-size: 36px;
         font-weight: 800;
-        color: #fff;
         line-height: 1;
       }
 
@@ -148,7 +150,6 @@
   right: max(24px, calc((100% - 1280px) / 2 + 24px));
   color: rgba(255, 255, 255, 0.88);
   font-size: 14px;
-  letter-spacing: 0.04em;
 }
 
 .gallery-controls {
@@ -258,8 +259,12 @@
     }
 
     .hero__stats {
-      gap: 20px;
+      gap: 8px;
       margin-bottom: 32px;
+
+      .stat {
+        padding: 12px 10px;
+      }
     }
 
     .stat__value {
