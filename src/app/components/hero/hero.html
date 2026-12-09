@@ -1,0 +1,87 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="hero__eyebrow">Комплексные ИТ-решения для бизнеса</span>
+      <h1 class="hero__title">ИТ-инфраструктура, которой можно доверять</h1>
+      <p class="hero__subtitle">
+        Один подрядчик — от рабочего места до серверной. Проектируем, поставляем, внедряем и обслуживаем.
+      </p>
+
+      <div class="hero__stats">
+        <div class="stat">
+          <span class="stat__value">25+</span>
+          <span class="stat__label">лет на рынке</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">200+</span>
+          <span class="stat__label">проектов</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">20+</span>
+          <span class="stat__label">авторизаций</span>
+        </div>
+      </div>
+
+      <div class="hero__actions">
+        <a href="#contacts" class="btn btn--primary">Обсудить задачу</a>
+        <a href="#services" class="btn btn--outline">Наши направления</a>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="hero__gallery"
+    aria-roledescription="carousel"
+    aria-label="Направления компании"
+  >
+    <div class="gallery-track">
+      @for (slide of slides; track slide.id; let i = $index) {
+        <div
+          class="gallery-slide"
+          [class.active]="currentSlide() === i"
+          [attr.aria-hidden]="currentSlide() !== i"
+          role="group"
+          aria-roledescription="слайд"
+          [attr.aria-label]="(i + 1) + ' из ' + slides.length"
+        >
+          <img
+            [src]="slide.image"
+            [alt]="slide.title"
+            [attr.fetchpriority]="i === 0 ? 'high' : null"
+            [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+          >
+          <div class="gallery-slide__veil"></div>
+          <div class="gallery-slide__count">{{ i + 1 }} <span>/ {{ slides.length }}</span></div>
+        </div>
+      }
+    </div>
+
+    <div
+      class="gallery-controls"
+      [style.--carousel-duration]="autoplayDuration + 'ms'"
+    >
+      <div class="gallery-progress" aria-label="Выбрать слайд">
+        @for (slide of slides; track slide.id; let i = $index) {
+          <button
+            type="button"
+            class="gallery-progress__item"
+            [class.active]="currentSlide() === i"
+            [attr.aria-label]="'Перейти к слайду ' + (i + 1) + ': ' + slide.title"
+            [attr.aria-current]="currentSlide() === i ? 'true' : null"
+            (click)="setSlide(i)"
+          >
+            <span></span>
+          </button>
+        }
+      </div>
+      <div class="gallery-arrows">
+        <button type="button" aria-label="Предыдущий слайд" (click)="showPreviousSlide()">
+          <span aria-hidden="true">&larr;</span>
+        </button>
+        <button type="button" aria-label="Следующий слайд" (click)="showNextSlide()">
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

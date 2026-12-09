@@ -1,0 +1,40 @@
+$color-primary: #0066cc;
+$color-primary-dark: #004c99;
+$color-primary-light: #e6f0fa;
+$color-accent: #00a3ff;
+
+$color-bg-main: #ffffff;
+$color-bg-alt: #f4f7fb;
+$color-text-main: #1a1a1a;
+$color-text-muted: #5a6874;
+$color-border: #e2e8f0;
+
+$font-main: 'Inter', sans-serif;
+$font-heading: 'Manrope', sans-serif;
+
+$radius: 12px;
+$transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+$bp-mobile: 576px;
+$bp-tablet: 768px;
+$bp-desktop: 992px;
+$bp-large: 1200px;
+
+:root {
+  --primary: #{$color-primary};
+  --primary-dark: #{$color-primary-dark};
+  --primary-light: #{$color-primary-light};
+  --accent: #{$color-accent};
+
+  --bg-main: #{$color-bg-main};
+  --bg-alt: #{$color-bg-alt};
+  --text-main: #{$color-text-main};
+  --text-muted: #{$color-text-muted};
+  --border-color: #{$color-border};
+
+  --font-main: #{$font-main};
+  --font-heading: #{$font-heading};
+
+  --transition: #{$transition};
+  --radius: #{$radius};
+}

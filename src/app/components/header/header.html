@@ -1,0 +1,43 @@
+<header class="header" [class.header--scrolled]="isScrolled()">
+  <div class="container header__inner">
+
+    <a href="#" class="header__logo" aria-label="КТС Интеграция — на главную">
+      <img src="icon/logo1.png" alt="КТС Интеграция" class="logo-img">
+    </a>
+
+    <nav class="header__nav" aria-label="Основная навигация">
+      @for (item of navItems; track item.link) {
+      <a [href]="item.link" class="nav-link">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="header__contacts">
+      <a [href]="'tel:' + siteData.phone" class="header__phone">{{ siteData.phone }}</a>
+      <a [href]="'mailto:' + siteData.email" class="btn btn--outline">Написать</a>
+    </div>
+
+    <button
+      type="button"
+      class="burger"
+      [class.active]="isMobileMenuOpen()"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+      aria-controls="mobile-navigation"
+      aria-label="Переключить меню"
+      (click)="toggleMobileMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" [class.open]="isMobileMenuOpen()" id="mobile-navigation">
+    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+      @for (item of navItems; track item.link) {
+      <a [href]="item.link" (click)="toggleMobileMenu()">{{ item.label }}</a>
+      }
+    </nav>
+    <div class="mobile-menu__contacts">
+      <a [href]="'tel:' + siteData.phone">{{ siteData.phone }}</a>
+      <a [href]="'mailto:' + siteData.email">{{ siteData.email }}</a>
+    </div>
+  </div>
+</header>
