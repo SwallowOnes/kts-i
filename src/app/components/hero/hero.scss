@@ -22,9 +22,9 @@
 
   .hero__eyebrow {
     display: block;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-5);
     color: rgba(255, 255, 255, 0.78);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -34,48 +34,48 @@
     max-width: 760px;
     margin-bottom: 24px;
     color: #fff;
-    font-size: clamp(40px, 5.2vw, 68px);
+    font-size: var(--font-size-hero);
     line-height: 1.04;
     text-wrap: balance;
   }
 
   .hero__subtitle {
-    font-size: 18px;
+    font-size: var(--font-size-lg);
     color: rgba(255, 255, 255, 0.82);
-    margin-bottom: 40px;
+    margin-bottom: var(--space-10);
     max-width: 620px;
   }
 
   .hero__stats {
     display: flex;
-    gap: 12px;
-    margin-bottom: 40px;
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
 
     .stat {
       display: flex;
       flex-direction: column;
-      padding: 14px 16px;
-      border-radius: 14px;
+      padding: var(--space-3-5) var(--space-4);
+      border-radius: var(--radius-card);
       background: rgba(7, 17, 28, 0.46);
 
       &__value {
         font-family: var(--font-heading);
-        font-size: 36px;
+        font-size: var(--font-size-h2);
         font-weight: 800;
         line-height: 1;
       }
 
       &__label {
-        font-size: 14px;
+        font-size: var(--font-size-sm);
         color: rgba(255, 255, 255, 0.68);
-        margin-top: 8px;
+        margin-top: var(--space-2);
       }
     }
   }
 
   .hero__actions {
     display: flex;
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .btn--outline {
@@ -145,11 +145,11 @@
   position: absolute;
   top: 112px;
   right: max(24px, calc((100% - 1280px) / 2 + 24px));
-  padding: 8px 12px;
-  border-radius: 999px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
   background: rgba(7, 17, 28, 0.48);
   color: rgba(255, 255, 255, 0.88);
-  font-size: 14px;
+  font-size: var(--font-size-sm);
 }
 
 .gallery-controls {
@@ -161,13 +161,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .gallery-progress {
   display: flex;
   flex: 1;
-  gap: 8px;
+  gap: var(--space-2);
 
   &__item {
     position: relative;
@@ -211,7 +211,7 @@
 
 .gallery-arrows {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 
   button {
     display: grid;
@@ -251,28 +251,28 @@
 
   .hero__content {
     .hero__eyebrow {
-      font-size: 11px;
+      font-size: var(--font-size-xs);
     }
 
     .hero__title {
-      font-size: clamp(36px, 11vw, 48px);
+      font-size: var(--font-size-hero-mobile);
     }
 
     .hero__stats {
-      gap: 8px;
-      margin-bottom: 32px;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
 
       .stat {
-        padding: 12px 10px;
+        padding: var(--space-3) var(--space-2-5);
       }
     }
 
     .stat__value {
-      font-size: 28px;
+      font-size: var(--font-size-metric-compact);
     }
 
     .stat__label {
-      font-size: 12px;
+      font-size: var(--font-size-xs);
     }
 
     .hero__actions {

@@ -11,17 +11,17 @@ h6 {
 }
 
 h1 {
-  font-size: 48px;
+  font-size: var(--font-size-h1);
 }
 h2 {
-  font-size: 36px;
+  font-size: var(--font-size-h2);
 }
 h3 {
-  font-size: 24px;
+  font-size: var(--font-size-h3);
 }
 
 p {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .text-muted {
