@@ -1,0 +1,124 @@
+.vendor-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 164px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--space-5) var(--space-3-5) var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background: #fff;
+  text-align: center;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    z-index 0s 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--brand-color), white 65%);
+    box-shadow: 0 12px 28px rgba(13, 51, 84, 0.08);
+  }
+
+  &:hover,
+  &:focus-within,
+  &.expanded {
+    z-index: 3;
+    transition-delay: 0s;
+  }
+
+  &__trigger {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 122px;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    &::after {
+      position: absolute;
+      bottom: calc(100% + 30px);
+      left: 50%;
+      z-index: 4;
+      width: min(260px, calc(100vw - 32px));
+      padding: var(--space-3-5) var(--space-4);
+      border-radius: var(--radius);
+      background: #142332;
+      box-shadow: 0 12px 28px rgba(13, 31, 47, 0.2);
+      color: #fff;
+      content: attr(data-description);
+      font-size: var(--font-size-sm);
+      font-weight: 400;
+      line-height: 1.55;
+      text-align: left;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -6px);
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+      visibility: hidden;
+    }
+
+    &:hover::after,
+    &:focus-visible::after,
+    .vendor-card.expanded &::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      visibility: visible;
+    }
+  }
+
+  &__wordmark {
+    color: var(--brand-color);
+    filter: grayscale(1);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-brand);
+    font-weight: 800;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    transition: filter var(--transition);
+  }
+
+  &:hover &__wordmark {
+    filter: grayscale(0);
+  }
+
+  &__registry {
+    min-height: 16px;
+    color: var(--text-muted);
+    font-size: var(--font-size-micro);
+    line-height: 1.4;
+  }
+
+  &__categories {
+    color: var(--text-muted);
+    font-size: var(--font-size-micro);
+    line-height: 1.2;
+  }
+
+  &__mobile-trigger { display: none; }
+}
+
+.vendor-row-group,
+.vendor-row { display: contents; }
+.vendor-details { display: none; }

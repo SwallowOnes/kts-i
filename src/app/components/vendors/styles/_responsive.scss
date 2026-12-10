@@ -1,0 +1,189 @@
+@media (max-width: 1100px) {
+  .vendors__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .vendors {
+    &__intro {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    &__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .vendors { padding: 72px 0; }
+
+  .vendors__filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: var(--space-12);
+    gap: var(--space-2);
+
+    button {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-1) var(--space-2);
+      line-height: 1.2;
+      text-align: center;
+      white-space: normal;
+    }
+  }
+}
+
+@media (hover: none), (max-width: 520px) {
+  .vendors__grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+  }
+
+  .vendor-row-group { display: flex; flex-direction: column; }
+
+  .vendor-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2-5);
+  }
+
+  .vendor-card {
+    min-height: 142px;
+    padding: var(--space-3) var(--space-2-5);
+
+    &:hover { transform: none; box-shadow: none; }
+
+    &.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+
+    &__trigger { display: none; }
+
+    &__mobile-trigger {
+      position: relative;
+      display: flex;
+      width: 100%;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      padding: 0 var(--space-4) 0 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      text-align: center;
+
+      &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+        border-radius: var(--radius-sm);
+      }
+
+      &::after {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: var(--primary);
+        content: '+';
+        font-size: var(--font-size-base);
+        line-height: 1;
+      }
+
+      &[aria-expanded='true']::after { content: '−'; }
+
+      &.selected .vendor-card__wordmark { color: var(--primary); }
+    }
+
+    &__wordmark { filter: none; font-size: var(--font-size-base); }
+
+    &__registry,
+    &__categories { font-size: var(--font-size-micro); }
+
+    &__mobile-summary {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      color: var(--text-muted);
+      font-size: var(--font-size-xs);
+      line-height: 1.35;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  .vendor-details {
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    overflow: hidden;
+    margin: 0;
+    transition:
+      grid-template-rows 320ms ease,
+      margin-top 320ms ease;
+
+    &.is-open {
+      grid-template-rows: minmax(0, 1fr);
+      margin-top: var(--space-2-5);
+    }
+
+    &__inner {
+      min-height: 0;
+      overflow: hidden;
+      padding: var(--space-4);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      background: #f7faff;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 180ms ease,
+        transform 320ms ease;
+    }
+
+    &__heading { display: grid; gap: var(--space-2); }
+    &__eyebrow { margin: 0 0 var(--space-1); color: var(--primary); font-size: var(--font-size-xs); }
+    h3 { margin: 0; font-size: var(--font-size-lg); }
+    &__categories { color: var(--text-muted); font-size: var(--font-size-xs); }
+    &__description { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: var(--font-size-sm); line-height: 1.55; }
+
+    &.is-open &__inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    &.is-closing {
+      grid-template-rows: minmax(0, 0fr);
+      margin-top: 0;
+
+      .vendor-details__inner {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vendors__filters button,
+  .vendor-card,
+  .vendor-card__wordmark,
+  .vendor-card__trigger::after {
+    transition: none;
+  }
+
+  .vendor-details,
+  .vendor-details__inner {
+    transition-duration: 0.01ms;
+  }
+
+  .vendor-card:hover {
+    transform: none;
+  }
+}

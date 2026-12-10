@@ -1,0 +1,129 @@
+<section class="vendors" id="vendors" aria-labelledby="vendors-title">
+  <div class="container">
+    <div class="vendors__intro">
+      <div>
+        <p class="vendors__eyebrow">Вендоры</p>
+        <h2 id="vendors-title">Технологии проверенных производителей</h2>
+      </div>
+      <p class="vendors__summary">
+        Подбираем оборудование и программные решения российских и международных производителей под
+        задачи организации.
+      </p>
+    </div>
+
+    <div class="vendors__filters" role="group" aria-label="Фильтр вендоров">
+      @for (filter of filters; track filter.id) {
+        <button
+          type="button"
+          [class.active]="activeFilter() === filter.id"
+          [attr.aria-pressed]="activeFilter() === filter.id"
+          (click)="setFilter(filter.id)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <div
+      #vendorList
+      class="vendors__list"
+      [class.is-transitioning]="filterChanging()"
+      [class.is-fading]="filterFading()"
+      [style.height.px]="filterListHeight()"
+      [attr.aria-busy]="filterChanging()"
+      [attr.inert]="filterChanging() ? '' : null"
+    >
+      <div class="vendors__list-content">
+        <div class="vendors__grid">
+          @for (row of visibleBrandRows(); track row[0].id) {
+            <div class="vendor-row-group">
+              <div class="vendor-row">
+                @for (brand of row; track brand.id) {
+                  <article
+                    class="vendor-card"
+                    [class.expanded]="expandedBrandId() === brand.id"
+                    [style.--brand-color]="brand.color"
+                  >
+                    <button
+                      type="button"
+                      class="vendor-card__trigger"
+                      [attr.aria-expanded]="expandedBrandId() === brand.id"
+                      [attr.aria-describedby]="'vendor-description-' + brand.id"
+                      [attr.data-description]="brand.description"
+                      (click)="openDescription(brand.id)"
+                    >
+                      <span class="vendor-card__wordmark">{{ brand.name }}</span>
+                      @if (brand.registryLabel) {
+                        <span class="vendor-card__registry">{{ brand.registryLabel }}</span>
+                      }
+                      <span class="vendor-card__categories">
+                        {{ brand.categories.slice(0, 2).join(' · ') }}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      class="vendor-card__mobile-trigger"
+                      [class.selected]="selectedBrandId() === brand.id"
+                      [attr.aria-expanded]="selectedBrandId() === brand.id"
+                      [attr.aria-controls]="'vendor-details-' + row[0].id"
+                      (click)="selectMobileBrand(brand.id)"
+                    >
+                      <span class="vendor-card__wordmark">{{ brand.name }}</span>
+                      @if (brand.registryLabel) {
+                        <span class="vendor-card__registry">{{ brand.registryLabel }}</span>
+                      }
+                      <span class="vendor-card__categories">
+                        {{ brand.categories.slice(0, 2).join(' · ') }}
+                      </span>
+                      <span class="vendor-card__mobile-summary">{{ brand.summary }}</span>
+                    </button>
+                    <p
+                      class="visually-hidden"
+                      [id]="'vendor-description-' + brand.id"
+                      [attr.aria-hidden]="isCompactLayout() ? true : null"
+                    >
+                      {{ brand.description }}
+                    </p>
+                  </article>
+                }
+              </div>
+              @let detailBrand = displayedBrandForRow(row);
+              <section
+                class="vendor-details"
+                [class.is-open]="detailBrand !== null && !detailsClosing()"
+                [class.is-closing]="detailBrand !== null && detailsClosing()"
+                [id]="'vendor-details-' + row[0].id"
+                [attr.role]="detailBrand ? 'region' : null"
+                [attr.aria-labelledby]="
+                  detailBrand ? 'vendor-details-title-' + detailBrand.id : null
+                "
+                [attr.aria-live]="detailBrand ? 'polite' : null"
+              >
+                <div class="vendor-details__inner">
+                  @if (detailBrand) {
+                    <div class="vendor-details__heading">
+                      <div>
+                        @if (detailBrand.registryLabel) {
+                          <p class="vendor-details__eyebrow">{{ detailBrand.registryLabel }}</p>
+                        }
+                        <h3 [id]="'vendor-details-title-' + detailBrand.id">
+                          {{ detailBrand.name }}
+                        </h3>
+                      </div>
+                      <span class="vendor-details__categories">
+                        {{ detailBrand.categories.join(' · ') }}
+                      </span>
+                    </div>
+                    <p class="vendor-details__description">{{ detailBrand.description }}</p>
+                  }
+                </div>
+              </section>
+            </div>
+          } @empty {
+            <p class="vendors__empty">Для выбранной категории пока нет вендоров.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
