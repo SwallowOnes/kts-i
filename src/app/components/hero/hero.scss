@@ -76,6 +76,10 @@
   .hero__actions {
     display: flex;
     gap: var(--space-4);
+
+    .btn {
+      width: 220px;
+    }
   }
 
   .btn--outline {
@@ -249,13 +253,19 @@
     padding: 130px 0 110px;
   }
 
+  .gallery-slide__count {
+    top: 80px;
+  }
+
   .hero__content {
     .hero__eyebrow {
       font-size: var(--font-size-xs);
     }
 
     .hero__title {
-      font-size: var(--font-size-hero-mobile);
+      max-width: 100%;
+      overflow-wrap: break-word;
+      font-size: clamp(1.75rem, 9vw, 2.625rem);
     }
 
     .hero__stats {
@@ -276,7 +286,15 @@
     }
 
     .hero__actions {
-      flex-wrap: wrap;
+      display: grid;
+      width: min(100%, 300px);
+      grid-template-columns: 1fr;
+      margin-inline: auto;
+      gap: var(--space-3);
+
+      .btn {
+        width: 100%;
+      }
     }
   }
 }
