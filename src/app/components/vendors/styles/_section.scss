@@ -36,12 +36,17 @@
   }
 
   &__filters {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    width: 100%;
+    max-width: 800px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-2-5);
-    margin: var(--space-8) 0 var(--space-6);
+    margin: var(--space-8) auto var(--space-6);
 
     button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: var(--space-2) var(--space-4);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-pill);
@@ -50,6 +55,7 @@
       cursor: pointer;
       font-size: var(--font-size-sm);
       font-weight: 600;
+      text-align: center;
       transition:
         border-color var(--transition),
         background-color var(--transition),

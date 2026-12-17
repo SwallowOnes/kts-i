@@ -111,6 +111,12 @@ export class Vendors {
     this.expandedBrandId.update((currentId) => (currentId === brandId ? null : brandId));
   }
 
+  hoverDescription(brandId: string) {
+    if (this.expandedBrandId() !== brandId) {
+      this.expandedBrandId.set(null);
+    }
+  }
+
   selectMobileBrand(brandId: string) {
     const nextBrandId = this.selectedBrandId() === brandId ? null : brandId;
     const displayedBrandId = this.displayedBrandId();

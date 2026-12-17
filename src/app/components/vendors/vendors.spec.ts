@@ -144,4 +144,22 @@ describe('Vendors', () => {
     expect(component.expandedBrandId()).toBeNull();
     expect(fixture.nativeElement.querySelectorAll('.vendor-card.expanded')).toHaveLength(0);
   });
+
+  it('should unpin a desktop description when hovering a different card', () => {
+    const buttons = fixture.nativeElement.querySelectorAll('.vendor-card__trigger');
+
+    if (buttons.length < 2) {
+      throw new Error('The desktop description hover test requires at least two brands.');
+    }
+
+    buttons[0].click();
+    fixture.detectChanges();
+
+    buttons[1].dispatchEvent(new MouseEvent('mouseenter'));
+    fixture.detectChanges();
+
+    expect(component.expandedBrandId()).toBeNull();
+    expect(fixture.nativeElement.querySelectorAll('.vendor-card.expanded')).toHaveLength(0);
+    expect(buttons[0].getAttribute('aria-expanded')).toBe('false');
+  });
 });

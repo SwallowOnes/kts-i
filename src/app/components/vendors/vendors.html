@@ -50,6 +50,7 @@
                       [attr.aria-expanded]="expandedBrandId() === brand.id"
                       [attr.aria-describedby]="'vendor-description-' + brand.id"
                       [attr.data-description]="brand.description"
+                      (mouseenter)="hoverDescription(brand.id)"
                       (click)="openDescription(brand.id)"
                     >
                       <span class="vendor-card__wordmark">{{ brand.name }}</span>
