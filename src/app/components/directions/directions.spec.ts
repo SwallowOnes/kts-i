@@ -21,5 +21,10 @@ describe('Directions', () => {
     expect(element.textContent).toContain('Серверы и инфраструктура');
     expect(element.textContent).toContain('Российское ПО и защита');
     expect(element.textContent).toContain('Проектирование');
+    expect(element.querySelectorAll('.directions__process-description')).toHaveLength(4);
+    expect(element.textContent).toContain('Подбираем оборудование под задачи организации');
+    expect(element.textContent).toContain(
+      'Поставляем выбранное оборудование и программные решения',
+    );
   });
 });

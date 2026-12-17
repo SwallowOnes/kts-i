@@ -64,16 +64,19 @@
 
   &__process ol {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
     gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
 
     li {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      align-content: start;
+      gap: var(--space-3);
       color: var(--text-main);
       font-size: var(--font-size-sm);
       font-weight: 600;
@@ -91,6 +94,29 @@
       font-size: var(--font-size-xs);
       font-weight: 700;
     }
+  }
+
+  &__process-head {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__process-label {
+    color: var(--text-main);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  &__process-description {
+    margin: 0;
+    padding-left: 38px;
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+    line-height: 1.5;
   }
 
   &__audience {
@@ -194,6 +220,10 @@
       grid-template-columns: 1fr;
       gap: var(--space-5);
     }
+
+    &__process ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .direction-card {
@@ -210,7 +240,7 @@
     }
 
     &__process ol {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       row-gap: 18px;
     }
   }
