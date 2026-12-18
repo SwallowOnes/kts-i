@@ -1,0 +1,41 @@
+<section class="contacts" id="contacts" aria-labelledby="contacts-title">
+  <div class="container">
+    <app-section-head
+      [eyebrow]="intro.eyebrow"
+      [title]="intro.title"
+      [summary]="intro.summary"
+      titleId="contacts-title"
+      variant="compact"
+    />
+
+    <div class="contacts__panel">
+      <div class="contacts__grid">
+        @for (item of items; track item.id) {
+          <div class="contact-card" [attr.data-contact]="item.id">
+            <span class="contact-card__label">{{ item.label }}</span>
+            @if (item.href) {
+              <a class="contact-card__value contact-card__value--link" [href]="item.href">
+                {{ item.value }}
+              </a>
+            } @else {
+              <span class="contact-card__value">{{ item.value }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="contacts__actions">
+        <a [href]="'tel:' + siteData.phone.replace(/[^\d+]/g, '')" class="btn btn--primary">
+          {{ actions.callLabel }}
+        </a>
+        <a [href]="'mailto:' + siteData.email" class="btn btn--outline">
+          {{ actions.emailLabel }}
+        </a>
+      </div>
+
+      <p class="contacts__note">
+        Отвечаем в рабочее время. Для запросов по 44-ФЗ и 223-ФЗ можно приложить ТЗ или спецификацию.
+      </p>
+    </div>
+  </div>
+</section>
