@@ -1,39 +1,30 @@
 <section class="hero">
   <div class="container hero__inner">
     <div class="hero__content">
-      <span class="hero__eyebrow">Комплексные ИТ-решения для бизнеса</span>
-      <h1 class="hero__title">ИТ-инфраструктура, которой можно доверять</h1>
-      <p class="hero__subtitle">
-        Один подрядчик — от рабочего места до серверной. Проектируем, поставляем, внедряем и обслуживаем.
-      </p>
+      <span class="hero__positioning">
+        <span class="hero__positioning-dot" aria-hidden="true"></span>
+        {{ positioning }}
+      </span>
+      <h1 class="hero__title">{{ content.title }}</h1>
+      <p class="hero__subtitle">{{ content.subtitle }}</p>
 
       <div class="hero__stats">
-        <div class="stat">
-          <span class="stat__value">25+</span>
-          <span class="stat__label">лет на рынке</span>
-        </div>
-        <div class="stat">
-          <span class="stat__value">200+</span>
-          <span class="stat__label">проектов</span>
-        </div>
-        <div class="stat">
-          <span class="stat__value">20+</span>
-          <span class="stat__label">авторизаций</span>
-        </div>
+        @for (stat of content.stats; track stat.label) {
+          <div class="stat">
+            <span class="stat__value">{{ stat.value }}</span>
+            <span class="stat__label">{{ stat.label }}</span>
+          </div>
+        }
       </div>
 
       <div class="hero__actions">
-        <a href="#contacts" class="btn btn--primary">Обсудить задачу</a>
-        <a href="#services" class="btn btn--outline">Наши направления</a>
+        <a href="#contacts" class="btn btn--primary">{{ content.primaryActionLabel }}</a>
+        <a href="#services" class="btn btn--outline">{{ content.secondaryActionLabel }}</a>
       </div>
     </div>
   </div>
 
-  <div
-    class="hero__gallery"
-    aria-roledescription="carousel"
-    aria-label="Направления компании"
-  >
+  <div class="hero__gallery" aria-roledescription="carousel" aria-label="Направления компании">
     <div class="gallery-track">
       @for (slide of slides; track slide.id; let i = $index) {
         <div
@@ -46,6 +37,8 @@
         >
           <img
             [src]="slide.image"
+            [srcset]="slide.srcset"
+            sizes="100vw"
             [alt]="slide.title"
             [attr.fetchpriority]="i === 0 ? 'high' : null"
             [attr.loading]="i === 0 ? 'eager' : 'lazy'"
@@ -59,8 +52,12 @@
     <div
       class="gallery-controls"
       [style.--carousel-duration]="autoplayDuration + 'ms'"
+      (mouseenter)="pause()"
+      (mouseleave)="resume()"
+      (focusin)="pause()"
+      (focusout)="resume()"
     >
-      <div class="gallery-progress" aria-label="Выбрать слайд">
+      <div class="gallery-progress" role="group" aria-label="Выбрать слайд">
         @for (slide of slides; track slide.id; let i = $index) {
           <button
             type="button"

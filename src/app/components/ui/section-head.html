@@ -1,0 +1,22 @@
+@if (eyebrow()) {
+  <p class="section-head__eyebrow">{{ eyebrow() }}</p>
+}
+
+<h2 class="section-head__title" [attr.id]="titleId() ?? null">{{ title() }}</h2>
+
+@if (summary() || anchor() || anchorTags()) {
+  <div class="section-head__aside">
+    @if (summary()) {
+      <p class="section-head__summary">{{ summary() }}</p>
+    }
+    @if (anchorTags(); as tags) {
+      <ul class="section-head__tags" aria-label="Отрасли">
+        @for (tag of tags; track tag) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    } @else if (anchor()) {
+      <p class="section-head__anchor">{{ anchor() }}</p>
+    }
+  </div>
+}

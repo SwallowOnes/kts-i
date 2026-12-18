@@ -1,26 +1,35 @@
-import { AfterViewInit, Component, OnDestroy, signal } from '@angular/core';
-import { HERO_SLIDES } from '../../data/hero.data';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { HERO_CONTENT, HERO_POSITIONING, HERO_SLIDES } from '../../data/hero.data';
 
 @Component({
   selector: 'app-hero',
-  imports: [],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
+  host: {
+    '(window:keydown.arrowleft)': 'showPreviousSlide()',
+    '(window:keydown.arrowright)': 'showNextSlide()',
+  },
 })
-export class Hero implements AfterViewInit, OnDestroy {
+export class Hero {
+  readonly content = HERO_CONTENT;
+  readonly positioning = HERO_POSITIONING;
   readonly slides = HERO_SLIDES;
   readonly autoplayDuration = 5000;
 
-  currentSlide = signal(0);
+  readonly currentSlide = signal(0);
+  readonly isPaused = signal(false);
 
   private timeoutId: ReturnType<typeof setTimeout> | undefined;
+  private readonly prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  ngAfterViewInit() {
-    this.startAutoPlay();
-  }
-
-  ngOnDestroy() {
-    this.clearAutoPlay();
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.clearAutoPlay());
+    if (!this.prefersReducedMotion) {
+      this.startAutoPlay();
+    }
   }
 
   setSlide(index: number) {
@@ -40,6 +49,19 @@ export class Hero implements AfterViewInit, OnDestroy {
     this.setSlide((this.currentSlide() + 1) % this.slides.length);
   }
 
+  pause() {
+    this.isPaused.set(true);
+    this.clearAutoPlay();
+  }
+
+  resume() {
+    if (!this.isPaused()) {
+      return;
+    }
+    this.isPaused.set(false);
+    this.resetAutoPlay();
+  }
+
   private startAutoPlay() {
     if (this.timeoutId !== undefined) {
       return;
@@ -54,7 +76,9 @@ export class Hero implements AfterViewInit, OnDestroy {
 
   private resetAutoPlay() {
     this.clearAutoPlay();
-    this.startAutoPlay();
+    if (!this.isPaused() && !this.prefersReducedMotion) {
+      this.startAutoPlay();
+    }
   }
 
   private clearAutoPlay() {
