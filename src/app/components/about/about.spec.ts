@@ -19,7 +19,7 @@ describe('About', () => {
     expect(element.querySelector('#about-title')?.textContent).toContain(
       'КТС Интеграция работает с 2000 года',
     );
-    expect(element.querySelectorAll('.about__formats li')).toHaveLength(4);
+    expect(element.querySelectorAll('.about-card--formats li')).toHaveLength(4);
     expect(element.textContent).toContain('44-ФЗ');
     expect(element.textContent).toContain('223-ФЗ');
     expect(element.textContent).toContain('Коммерческие закупки');
@@ -27,8 +27,10 @@ describe('About', () => {
     expect(element.textContent).toContain('оборудование по техническому заданию');
     expect(element.textContent).toContain('техническое решение или спецификацию');
     expect(element.textContent).toContain('закупочную документацию и заявку');
-    expect(element.textContent).toContain(
-      'образовательными, государственными и медицинскими учреждениями',
-    );
+    expect(element.textContent).toContain('Работаем с учреждениями и предприятиями');
+    expect(element.textContent).toContain('Госучреждения');
+    expect(element.textContent).toContain('Образование');
+    expect(element.textContent).toContain('Медицина');
+    expect(element.textContent).toContain('Промышленность');
   });
 });

@@ -1,36 +1,60 @@
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="container">
     <div class="about__intro">
-      <div>
-        <p class="about__eyebrow">О компании</p>
-        <h2 id="about-title">КТС Интеграция работает с 2000 года</h2>
+      <div class="about__intro-main">
+        <p class="about__eyebrow">— {{ eyebrowText }}</p>
+        <h2 id="about-title" class="about__title">{{ info.title }}</h2>
+        <ul class="about__industries" aria-label="Отрасли">
+          @for (industry of info.industries; track industry) {
+          <li>{{ industry }}</li>
+          }
+        </ul>
       </div>
-      <p class="about__summary">
-        Опытные инженеры и менеджеры помогают подобрать оборудование под задачи и бюджет — без
-        избыточных позиций в спецификации. Работаем с образовательными, государственными и
-        медицинскими учреждениями, участвуя в закупках как поставщик.
-      </p>
+
+      <p class="about__summary">{{ info.summary }}</p>
     </div>
 
     <div class="about__details">
-      <section class="about__formats" aria-labelledby="about-formats-title">
-        <h3 id="about-formats-title">Форматы закупок</h3>
-        <ul>
-          <li>44-ФЗ</li>
-          <li>223-ФЗ</li>
-          <li>Коммерческие закупки</li>
-          <li>Прямые договоры</li>
+      <section class="about-card about-card--formats" aria-labelledby="about-formats-title">
+        <div class="about-card__head">
+          <h3 id="about-formats-title">{{ info.formatsTitle }}</h3>
+        </div>
+        <ul class="about-card__list about-card__list--formats">
+          @for (format of info.formats; track format) {
+          <li>
+            <span class="about-card__marker" aria-hidden="true"></span>
+            <span class="about-card__text">{{ format }}</span>
+          </li>
+          }
         </ul>
+        <p class="about-card__footnote">
+          Готовим заявку, спецификацию и сопровождаем закупочную процедуру.
+        </p>
       </section>
 
-      <section class="about__scope" aria-labelledby="about-scope-title">
-        <h3 id="about-scope-title">Со стороны поставщика</h3>
-        <ul>
-          <li>Подбираем и комплектуем оборудование по техническому заданию.</li>
-          <li>Помогаем сформировать техническое решение или спецификацию.</li>
-          <li>Готовим или сопровождаем закупочную документацию и заявку.</li>
-        </ul>
-      </section>
+      <div class="about__side">
+        <section class="about-card about-card--scope" aria-labelledby="about-scope-title">
+          <div class="about-card__head">
+            <h3 id="about-scope-title">{{ info.scopeTitle }}</h3>
+          </div>
+          <ul class="about-card__list about-card__list--steps">
+            @for (item of info.scope; track item; let i = $index) {
+            <li>
+              <span class="about-card__step">{{ (i + 1).toString().padStart(2, '0') }}</span>
+              <span class="about-card__text">{{ item }}</span>
+            </li>
+            }
+          </ul>
+        </section>
+
+        <figure class="about__visual" aria-hidden="true">
+          <img src="images/hero/server-room-960.jpg" alt="" loading="lazy" decoding="async">
+          <figcaption class="about__visual-caption">
+            <span>Инфраструктура под ключ</span>
+            <span>От рабочего места до серверной</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
