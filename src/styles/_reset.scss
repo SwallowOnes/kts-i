@@ -10,6 +10,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html.is-scroll-locked {
+  overflow: hidden;
+}
+
 body {
   font-family: var(--font-main);
   color: var(--text-main);
