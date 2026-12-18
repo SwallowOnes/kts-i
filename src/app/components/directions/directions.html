@@ -1,115 +1,42 @@
 <section class="directions" id="services" aria-labelledby="directions-title">
   <div class="container">
-    <div class="directions__intro">
-      <div>
-        <p class="directions__eyebrow">Направления</p>
-        <h2 id="directions-title">Решения для всей ИТ-инфраструктуры организации</h2>
-      </div>
-      <p class="directions__summary">
-        Подбираем, проектируем, поставляем и внедряем оборудование и программные решения — от
-        рабочих мест до серверной инфраструктуры.
-      </p>
-    </div>
+    <app-section-head
+      [eyebrow]="intro.eyebrow"
+      [title]="intro.title"
+      [summary]="intro.summary"
+      titleId="directions-title"
+    />
 
     <div class="directions__grid">
-      <article class="direction-card">
-        <div class="direction-card__top">
-          <span class="direction-card__number">01</span>
-          <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
-            <rect x="4.5" y="6.5" width="31" height="21" rx="2.5"></rect>
-            <path d="M15 34h10M20 28v6M12 12h16M12 17h9"></path>
-          </svg>
-        </div>
-        <h3>Компьютеры и рабочие места</h3>
-        <p>
-          Подбираем компьютеры и устройства из реестра Минпромторга, а также стандартные и
-          самосборные решения.
-        </p>
-        <div class="direction-card__tags">
-          <span>Реестровое оборудование</span>
-          <span>Самосборные ПК</span>
-        </div>
-      </article>
-
-      <article class="direction-card">
-        <div class="direction-card__top">
-          <span class="direction-card__number">02</span>
-          <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
-            <rect x="7" y="4.5" width="26" height="31" rx="2.5"></rect>
-            <path d="M12 11h16M12 17h16M12 23h16M12 29h7M27 29h1"></path>
-          </svg>
-        </div>
-        <h3>Серверы и инфраструктура</h3>
-        <p>
-          Комплектуем серверные и инфраструктурные решения с учётом задач и требований организации.
-        </p>
-        <div class="direction-card__tags">
-          <span>Подбор</span>
-          <span>Проектирование</span>
-          <span>Внедрение</span>
-        </div>
-      </article>
-
-      <article class="direction-card">
-        <div class="direction-card__top">
-          <span class="direction-card__number">03</span>
-          <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
-            <path d="M20 4.5 33 9v9.5c0 8.2-5.3 14-13 17-7.7-3-13-8.8-13-17V9l13-4.5Z"></path>
-            <path d="m14 20 4 4 8-8"></path>
-          </svg>
-        </div>
-        <h3>Российское ПО и защита</h3>
-        <p>
-          Подбираем партнёрские операционные системы и решения для защиты рабочих мест и
-          инфраструктуры.
-        </p>
-        <div class="direction-card__tags">
-          <span>Astra Linux</span>
-          <span>Альт</span>
-          <span>Dr.Web</span>
-        </div>
-      </article>
+      @for (direction of directions; track direction.id; let i = $index) {
+        <article class="direction-card">
+          <div class="direction-card__top">
+            <span class="direction-card__number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <app-direction-icon [icon]="direction.icon" />
+          </div>
+          <h3>{{ direction.title }}</h3>
+          <p>{{ direction.description }}</p>
+          <div class="direction-card__tags">
+            @for (tag of direction.tags; track tag) {
+              <span>{{ tag }}</span>
+            }
+          </div>
+        </article>
+      }
     </div>
 
     <div class="directions__process">
-      <p class="directions__process-title">Весь цикл — в одной команде</p>
+      <p class="directions__process-title">{{ processTitle }}</p>
       <ol>
-        <li>
-          <div class="directions__process-head">
-            <span class="directions__process-number">01</span>
-            <span class="directions__process-label">Подбор</span>
-          </div>
-          <p class="directions__process-description">
-            Подбираем оборудование под задачи организации и требования технического задания.
-          </p>
-        </li>
-        <li>
-          <div class="directions__process-head">
-            <span class="directions__process-number">02</span>
-            <span class="directions__process-label">Проектирование</span>
-          </div>
-          <p class="directions__process-description">
-            Помогаем сформировать техническое решение и спецификацию.
-          </p>
-        </li>
-        <li>
-          <div class="directions__process-head">
-            <span class="directions__process-number">03</span>
-            <span class="directions__process-label">Поставка</span>
-          </div>
-          <p class="directions__process-description">
-            Поставляем выбранное оборудование и программные решения.
-          </p>
-        </li>
-        <li>
-          <div class="directions__process-head">
-            <span class="directions__process-number">04</span>
-            <span class="directions__process-label">Внедрение</span>
-          </div>
-          <p class="directions__process-description">
-            Внедряем поставленные решения в инфраструктуру организации.
-          </p>
-        </li>
+        @for (step of processSteps; track step.label; let i = $index) {
+          <li>
+            <div class="directions__process-head">
+              <span class="directions__process-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+              <span class="directions__process-label">{{ step.label }}</span>
+            </div>
+            <p class="directions__process-description">{{ step.description }}</p>
+          </li>
+        }
       </ol>
     </div>
   </div>
