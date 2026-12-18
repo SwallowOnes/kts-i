@@ -1,4 +1,4 @@
-<header class="header" [class.header--scrolled]="isScrolled()">
+<header class="header" [class.header--scrolled]="isScrolled()" [class.header--menu-open]="isMobileMenuOpen()">
   <div class="container header__inner">
 
     <a href="#" class="header__logo" aria-label="КТС Интеграция — на главную">
@@ -22,17 +22,22 @@
       [class.active]="isMobileMenuOpen()"
       [attr.aria-expanded]="isMobileMenuOpen()"
       aria-controls="mobile-navigation"
-      aria-label="Переключить меню"
+      aria-label="Меню"
       (click)="toggleMobileMenu()"
     >
       <span></span><span></span><span></span>
     </button>
   </div>
 
-  <div class="mobile-menu" [class.open]="isMobileMenuOpen()" id="mobile-navigation">
+  <div
+    class="mobile-menu"
+    [class.open]="isMobileMenuOpen()"
+    [attr.inert]="isMobileMenuOpen() ? null : ''"
+    id="mobile-navigation"
+  >
     <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
       @for (item of navItems; track item.link) {
-      <a [href]="item.link" (click)="toggleMobileMenu()">{{ item.label }}</a>
+      <a [href]="item.link" (click)="closeMobileMenu()">{{ item.label }}</a>
       }
     </nav>
     <div class="mobile-menu__contacts">
