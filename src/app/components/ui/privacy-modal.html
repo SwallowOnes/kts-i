@@ -1,0 +1,25 @@
+@if (open()) {
+  <div class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="privacy-modal__backdrop" (click)="close()"></div>
+
+    <div class="privacy-modal__panel" tabindex="-1">
+      <header class="privacy-modal__head">
+        <h2 id="privacy-title" class="privacy-modal__title">{{ title }}</h2>
+        <button type="button" class="privacy-modal__close" aria-label="Закрыть" (click)="close()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+
+      <div class="privacy-modal__body">
+        @for (section of sections; track section.title) {
+          <section class="privacy-modal__section">
+            <h3>{{ section.title }}</h3>
+            @for (paragraph of section.paragraphs; track paragraph) {
+              <p>{{ paragraph }}</p>
+            }
+          </section>
+        }
+      </div>
+    </div>
+  </div>
+}
