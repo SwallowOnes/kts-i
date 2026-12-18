@@ -7,6 +7,8 @@ export interface Brand {
   readonly summary: string;
   readonly description: string;
   readonly color: string;
+  readonly logo: string;
+  readonly logoWidth?: number;
   readonly kind: BrandKind;
   readonly isRussianRegistry?: boolean;
   readonly registryLabel?: string;
@@ -33,6 +35,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российские клиентские системы, ноутбуки, моноблоки, серверы и СХД для госсектора и бизнеса.',
     color: '#005AA7',
+    logo: 'brands/aquarius.svg',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -45,6 +48,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Отечественные автоматизированные рабочие места (АРМ), серверные платформы и тонкие клиенты.',
     color: '#0072CE',
+    logo: 'brands/depo.svg',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -57,6 +61,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российские ноутбуки, системные блоки, интерактивные панели и медицинские комплексы.',
     color: '#009B77',
+    logo: 'brands/icl.svg',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -69,6 +74,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Отечественная вычислительная техника: от офисных ПК и моноблоков до высоконагруженных серверов.',
     color: '#E53935',
+    logo: 'brands/graviton.svg',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -81,6 +87,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российские серверы VEGMAN, системы хранения данных TATLIN и корпоративные рабочие станции.',
     color: '#2E7D32',
+    logo: 'brands/yadro.svg',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -93,6 +100,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российская экосистема корпоративной печати: принтеры и МФУ формата А4/А3 для госучреждений.',
     color: '#D81B60',
+    logo: 'brands/katyusha.svg',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -105,6 +113,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российский производитель доверенных ПК, моноблоков, серверов, СХД и защищённых рабочих станций из реестра Минпромторга РФ.',
     color: '#0054A6',
+    logo: 'brands/kraftway.png',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -117,6 +126,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российский производитель источников бесперебойного питания (ИБП), стоечного оборудования и решений для инженерной инфраструктуры ЦОД.',
     color: '#3DCD58',
+    logo: 'brands/systeme-electric.svg',
     kind: 'hardware',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минпромторга',
@@ -129,6 +139,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российская защищённая операционная система и инфраструктурное ПО, сертифицированные ФСТЭК и Минобороны России.',
     color: '#0066B3',
+    logo: 'brands/astra.svg',
     kind: 'software',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минцифры РФ',
@@ -141,6 +152,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российская многопользовательская операционная система общего назначения для рабочих станций и серверов госзаказчиков.',
     color: '#D9272E',
+    logo: 'brands/redos.svg',
     kind: 'software',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минцифры РФ',
@@ -153,6 +165,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Семейство российских операционных систем «Альт Рабочая станция», «Альт Образование» и «Альт Сервер» для школ и организаций.',
     color: '#E31E24',
+    logo: 'brands/alt-linux.svg',
     kind: 'software',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минцифры РФ',
@@ -165,6 +178,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Российские средства антивирусной защиты рабочих станций, серверов, почтовых систем и мобильных устройств для госсектора и бизнеса.',
     color: '#6BB536',
+    logo: 'brands/drweb.svg',
     kind: 'software',
     isRussianRegistry: true,
     registryLabel: 'Реестр Минцифры РФ',
@@ -177,6 +191,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Корпоративные ноутбуки, рабочие станции, принтеры и МФУ серий LaserJet и OfficeJet.',
     color: '#0096D6',
+    logo: 'brands/hp.svg',
     kind: 'hardware',
     categories: ['Ноутбуки', 'Принтеры', 'МФУ'],
   },
@@ -187,6 +202,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Бизнес-ноутбуки ThinkPad и ThinkBook, настольные ПК ThinkCentre, мониторы и серверы.',
     color: '#E2231A',
+    logo: 'brands/lenovo.svg',
     kind: 'hardware',
     categories: ['Ноутбуки', 'ПК', 'Мониторы'],
   },
@@ -197,6 +213,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Надёжные лазерные принтеры и МФУ серий ECOSYS и TASKalfa с низкой стоимостью отпечатка.',
     color: '#DA0F2A',
+    logo: 'brands/kyocera.svg',
     kind: 'hardware',
     categories: ['Принтеры', 'МФУ'],
   },
@@ -207,6 +224,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Доступные и экономичные лазерные принтеры и МФУ для офисов, школ и медицинских кабинетов.',
     color: '#E30613',
+    logo: 'brands/pantum.svg',
     kind: 'hardware',
     categories: ['Принтеры', 'МФУ'],
   },
@@ -217,6 +235,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Ультрабуки, компактные мини-ПК, планшеты-трансформеры и рабочие станции для офисной и мобильной работы.',
     color: '#E60012',
+    logo: 'brands/chuwi.png',
     kind: 'hardware',
     categories: ['Ноутбуки', 'Мини-ПК', 'Планшеты'],
   },
@@ -227,6 +246,7 @@ export const BRANDS: readonly Brand[] = [
     description:
       'Бизнес-ноутбуки, компактные мини-ПК, моноблоки, мониторы, серверные платформы и комплектующие для рабочих станций.',
     color: '#FF0000',
+    logo: 'brands/msi.svg',
     kind: 'hardware',
     categories: ['Ноутбуки', 'Моноблоки', 'Мини-ПК', 'Мониторы'],
   },

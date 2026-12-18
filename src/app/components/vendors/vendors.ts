@@ -8,7 +8,9 @@ import {
   signal,
   ViewChild,
 } from '@angular/core';
-import { BRAND_FILTERS, BRANDS, Brand, BrandFilter } from '../../data/vendors.data';
+import { BRAND_FILTERS, BRANDS, BrandFilter } from '../../data/vendors.data';
+import { SectionHead } from '../ui/section-head';
+import { VendorsGrid } from './vendors-grid';
 
 const DETAILS_TRANSITION_MS = 320;
 const FILTER_TRANSITION_MS = 240;
@@ -16,6 +18,7 @@ const FILTER_FADE_MS = 140;
 
 @Component({
   selector: 'app-vendors',
+  imports: [SectionHead, VendorsGrid],
   templateUrl: './vendors.html',
   styleUrl: './vendors.scss',
 })
@@ -43,26 +46,35 @@ export class Vendors {
 
     return BRANDS.filter((brand) => brand.kind === filter);
   });
-  readonly visibleBrandRows = computed(() => {
-    const brands = this.visibleBrands();
-    const rows: (readonly Brand[])[] = [];
-
-    for (let index = 0; index < brands.length; index += 2) {
-      rows.push(brands.slice(index, index + 2));
-    }
-
-    return rows;
-  });
   @ViewChild('vendorList') private vendorList?: ElementRef<HTMLElement>;
   private readonly destroyRef = inject(DestroyRef);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private readonly reducedMotionQuery =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+  private readonly compactLayoutQuery =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(hover: none), (max-width: 520px)')
+      : null;
   private detailsTransitionTimer: ReturnType<typeof setTimeout> | null = null;
   private filterTransitionTimer: ReturnType<typeof setTimeout> | null = null;
   private filterTransitionPhase: 'fading-out' | 'resizing' | null = null;
   private pendingDetailsBrandId: string | null = null;
   private pendingFilter: BrandFilter | null = null;
 
+  readonly isCompactLayout = signal(this.compactLayoutQuery?.matches ?? false);
+
   constructor() {
+    if (this.compactLayoutQuery) {
+      const onCompactLayoutChange = () =>
+        this.isCompactLayout.set(this.compactLayoutQuery?.matches ?? false);
+      this.compactLayoutQuery.addEventListener('change', onCompactLayoutChange);
+      this.destroyRef.onDestroy(() => {
+        this.compactLayoutQuery?.removeEventListener('change', onCompactLayoutChange);
+      });
+    }
+
     this.destroyRef.onDestroy(() => {
       this.clearDetailsTransition();
       this.clearFilterTransition();
@@ -152,29 +164,12 @@ export class Vendors {
     }, this.getDetailsTransitionDuration());
   }
 
-  displayedBrandForRow(row: readonly Brand[]) {
-    const displayedBrandId = this.displayedBrandId();
-    return row.find((brand) => brand.id === displayedBrandId) ?? null;
-  }
-
-  isCompactLayout() {
-    return (
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(hover: none), (max-width: 520px)').matches
-    );
-  }
-
   private getDetailsTransitionDuration() {
     return this.prefersReducedMotion() ? 0 : DETAILS_TRANSITION_MS;
   }
 
   private prefersReducedMotion() {
-    return (
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    );
+    return this.reducedMotionQuery?.matches ?? false;
   }
 
   private startFilterTransition() {

@@ -9,9 +9,9 @@ describe('Vendors', () => {
   const getRenderedBrandNames = () =>
     Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
-        '.vendor-card__trigger .vendor-card__wordmark',
+        '.vendor-card__trigger .vendor-card__logo img',
       ),
-    ).map((wordmark) => wordmark.textContent?.trim());
+    ).map((logo) => logo.getAttribute('alt')?.trim());
   const waitForFilterTransition = () => new Promise<void>((resolve) => setTimeout(resolve, 400));
 
   beforeEach(async () => {

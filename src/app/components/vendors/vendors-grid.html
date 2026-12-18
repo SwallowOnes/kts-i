@@ -1,0 +1,97 @@
+<div class="vendors__grid">
+  @for (row of rows(); track row[0].id) {
+    <div class="vendor-row-group">
+      <div class="vendor-row">
+        @for (brand of row; track brand.id) {
+          <article
+            class="vendor-card"
+            [class.expanded]="expandedBrandId() === brand.id"
+            [class.selected]="selectedBrandId() === brand.id"
+            [style.--brand-color]="brand.color"
+          >
+            <button
+              type="button"
+              class="vendor-card__trigger"
+              [attr.aria-expanded]="expandedBrandId() === brand.id"
+              [attr.aria-describedby]="isCompactLayout() ? null : 'vendor-description-' + brand.id"
+              [attr.data-description]="brand.description"
+              (mouseenter)="hover.emit(brand.id)"
+              (click)="expandToggle.emit(brand.id)"
+            >
+              <span class="vendor-card__logo">
+                <img [src]="brand.logo" [alt]="brand.name" loading="lazy" decoding="async" />
+              </span>
+              @if (brand.registryLabel) {
+                <span class="vendor-card__registry">{{ brand.registryLabel }}</span>
+              }
+              <span class="vendor-card__categories">
+                {{ brand.categories.slice(0, 2).join(' · ') }}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="vendor-card__mobile-trigger"
+              [class.selected]="selectedBrandId() === brand.id"
+              [attr.aria-expanded]="selectedBrandId() === brand.id"
+              [attr.aria-controls]="
+                displayedBrandId() ? 'vendor-details-' + row[0].id : null
+              "
+              (click)="brandSelect.emit(brand.id)"
+            >
+              <span class="vendor-card__mobile-logo">
+                <img [src]="brand.logo" [alt]="brand.name" loading="lazy" decoding="async" />
+              </span>
+              @if (brand.registryLabel) {
+                <span class="vendor-card__registry">{{ brand.registryLabel }}</span>
+              }
+              <span class="vendor-card__categories">
+                {{ brand.categories.slice(0, 2).join(' · ') }}
+              </span>
+              <span class="vendor-card__mobile-summary">{{ brand.summary }}</span>
+            </button>
+
+            <p
+              class="visually-hidden"
+              [id]="'vendor-description-' + brand.id"
+              [attr.aria-hidden]="isCompactLayout() ? 'true' : null"
+            >
+              {{ brand.description }}
+            </p>
+          </article>
+        }
+      </div>
+
+      <section
+        class="vendor-details"
+        [class.is-open]="displayedBrandForRow(row) !== null && !detailsClosing()"
+        [class.is-closing]="displayedBrandForRow(row) !== null && detailsClosing()"
+        [id]="'vendor-details-' + row[0].id"
+        [attr.role]="displayedBrandForRow(row) ? 'region' : null"
+        [attr.aria-labelledby]="
+          displayedBrandForRow(row) ? 'vendor-details-title-' + displayedBrandForRow(row)?.id : null
+        "
+        [attr.aria-live]="displayedBrandForRow(row) ? 'polite' : null"
+      >
+        <div class="vendor-details__inner">
+          @if (displayedBrandForRow(row); as detailBrand) {
+            <div class="vendor-details__heading">
+              <div>
+                @if (detailBrand.registryLabel) {
+                  <p class="vendor-details__eyebrow">{{ detailBrand.registryLabel }}</p>
+                }
+                <h3 [id]="'vendor-details-title-' + detailBrand.id">{{ detailBrand.name }}</h3>
+              </div>
+              <span class="vendor-details__categories">
+                {{ detailBrand.categories.join(' · ') }}
+              </span>
+            </div>
+            <p class="vendor-details__description">{{ detailBrand.description }}</p>
+          }
+        </div>
+      </section>
+    </div>
+  } @empty {
+    <p class="vendors__empty">Для выбранной категории пока нет вендоров.</p>
+  }
+</div>
